@@ -1,0 +1,195 @@
+/* Reset e Variáveis */
+:root {
+    --cor-primaria: #e50914; /* cor principal usada em destaques */
+    --cor-fundo: #141414; /* cor de fundo escura da página */
+    --cor-texto: #ffffff; /* cor padrão do texto */
+    --cor-texto-secundaria: #808080; /* cor de texto secundária para menos contraste */
+    --cor-fundo-card: rgba(255,255,255,0.05); /* cor de fundo leve para cartões */
+    --transicao: 0.3s ease; /* tempo e aceleração de transições suaves */
+}
+
+.light-theme {
+    --cor-fundo: #d1d1d1;
+    --cor-texto: #1f1f1f;
+    --cor-texto-secundaria: #505050;
+    --cor-fundo-card: rgba(0,0,0,0.05);
+}
+
+* {
+    margin: 0; /* remove margens padrão de todos os elementos */
+    padding: 0; /* remove espaçamentos internos padrão */
+    box-sizing: border-box; /* inclui borda e padding no cálculo da largura/altura */
+}
+
+/* Estilos Globais */
+html, body {
+    width: 100%; /* usa toda a largura disponível */
+    height: 100%; /* usa toda a altura disponível */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* fonte legível para o layout */
+    background-color: var(--cor-fundo); /* aplica o fundo escuro na página inteira */
+    color: var(--cor-texto); /* define a cor do texto principal */
+    transition: background-color var(--transicao), color var(--transicao);
+}
+
+body {
+    display: flex; /* habilita layout flexível para centralizar o conteúdo */
+    align-items: center; /* centraliza verticalmente */
+    justify-content: center; /* centraliza horizontalmente */
+    min-height: 100vh;
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 43, 43, 0.12);
+    color: var(--cor-texto);
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background-color var(--transicao), color var(--transicao), transform var(--transicao);
+    /* transition: background var(--transicao), color var(--transicao), transform var(--transicao); */
+
+}
+
+.theme-toggle:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 0, 0, 0.12)
+}
+
+.light-theme .theme-toggle {
+    background: rgba(0,0,0,0.08);
+}
+
+main {
+    width: 100%; /* expande na largura disponível do body */
+    height: 100%; /* expande na altura disponível do body */
+    display: flex; /* usa flexbox para posicionamento */
+    align-items: center; /* alinha o conteúdo verticalmente no centro */
+    justify-content: center; /* alinha o conteúdo horizontalmente no centro */
+    padding: 2rem; /* adiciona espaçamento interno ao redor do main */
+}
+
+/* Main */
+main {
+    width: 100%; /* expande na largura disponível do body */
+    height: 100%; /* expande na altura disponível do body */
+    display: flex; /* usa flexbox para posicionamento */
+    align-items: center; /* alinha o conteúdo verticalmente no centro */
+    justify-content: center; /* alinha o conteúdo horizontalmente no centro */
+    padding: 2rem; /* adiciona espaçamento interno ao redor do main */
+}
+
+/* Section */
+section {
+    width: 100%; /* permite que a seção ocupe toda a largura possível */
+    max-width: 900px; /* limita a largura máxima para manter leitura confortável */
+    text-align: center; /* centraliza o texto dentro da seção */
+}
+
+/* Título */
+h1 {
+    font-size: 3.5rem; /* tamanho grande para destaque do título */
+    margin-bottom: 3rem; /* distancia o título dos perfis */
+    font-weight: 700; /* deixa o texto mais negrito */
+    letter-spacing: 1px; /* aumenta o espaçamento entre letras */
+}
+
+/* Lista de Perfis */
+.profiles {
+    list-style: none; /* remove marcadores do <ul> */
+    display: grid; /* usa grid para distribuir os perfis */
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* cria colunas flexíveis */
+    gap: 2rem; /* espaçamento entre os itens do grid */
+    padding: 0; /* remove padding interno da lista */
+}
+
+/* Item do Perfil */
+.profile {
+    cursor: pointer; /* altera o cursor para indicar interatividade */
+    transition: transform var(--transicao), filter var(--transicao); /* suaviza transformações e filtros */
+}
+
+.profile:hover {
+    transform: scale(1.05); /* aumenta levemente o card ao passar o mouse */
+}
+
+.profile:hover img {
+    filter: brightness(0.8); /* escurece a imagem ao passar o mouse */
+}
+
+/* Figure (Contêiner de imagem e nome) */
+figure {
+    margin: 0; /* remove margem padrão do figure */
+    display: flex; /* usa flexbox para empilhar imagem e nome */
+    flex-direction: column; /* deixa os filhos em coluna */
+    gap: 1rem; /* espaço entre imagem e nome */
+}
+
+/* Imagem do Perfil */
+.profile img {
+    width: 100%; /* ocupa toda a largura do contêiner */
+    aspect-ratio: 1; /* mantém proporção quadrada */
+    border-radius: 50%; /* transforma a imagem em círculo */
+    object-fit: cover; /* preenche o contêiner sem distorcer a imagem */
+    border: 2px solid transparent; /* adiciona borda invisível para efeito hover */
+    transition: all var(--transicao); /* suaviza todas as alterações visuais */
+}
+
+.profile:hover img {
+    border-color: var(--cor-primaria); /* muda a cor da borda ao passar o mouse */
+    box-shadow: 0 0 25px rgba(229, 9, 20, 0.8), 0 0 50px rgba(229, 9, 20, 0.4); /* adiciona brilho ao hover */
+}
+
+/* Nome do Perfil (Figcaption) */
+figcaption {
+    font-size: 1.2rem; /* define tamanho do texto do nome */
+    font-weight: 500; /* deixa o texto com peso médio */
+    color: var(--cor-texto); /* usa a cor principal do texto */
+    transition: color var(--transicao); /* suaviza a troca de cor no hover */
+}
+
+.profile:hover figcaption {
+    color: var(--cor-primaria); /* altera a cor do nome ao passar o mouse */
+}
+
+/* Responsividade Tablet */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem; /* reduz o tamanho do título em telas médias */
+        margin-bottom: 2rem; /* diminui a margem inferior do título */
+    }
+
+    .profiles {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* reduz a largura mínima das colunas */
+        gap: 1.5rem; /* reduz o espaçamento entre os perfis */
+    }
+
+    main {
+        padding: 1rem; /* diminui o padding nas telas menores */
+    }
+}
+
+/* Responsividade Mobile */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2rem; /* reduz ainda mais o título em celular */
+        margin-bottom: 1.5rem; /* ajusta o espaçamento abaixo do título */
+    }
+
+    .profiles {
+        grid-template-columns: repeat(2, minmax(100px, 1fr)); /* força duas colunas em celulares */
+        gap: 1rem; /* reduz o espaçamento para caber no celular */
+    }
+
+    figcaption {
+        font-size: 1rem; /* reduz o tamanho do texto do nome em celular */
+    }
+
+    main {
+        padding: 1rem; /* mantém o espaçamento interno menor no celular */
+    }
+}
